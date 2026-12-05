@@ -1,168 +1,74 @@
-/* eslint-disable no-unused-vars */
-import { useContext, useEffect, useState } from "react";
-import { Store } from "../../utils/Store";
-import { BiTrash } from "react-icons/bi";
-import Nav from "../component/Nav";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, m } from "framer-motion";
+import { LuArrowLeft, LuLock, LuShoppingBag, LuTrash2 } from "react-icons/lu";
+import { useShopConfig } from "../context/Data";
+import { useCart } from "../context/Store";
+import { useDocumentTitle } from "../hooks";
+import { money, shippingFor } from "../lib/format";
+import { productThumb } from "../lib/images";
+import EmptyState from "../components/ui/EmptyState";
+import QuantityStepper from "../components/ui/QuantityStepper";
+import SmartImage from "../components/ui/SmartImage";
+import FreeShippingBar from "../components/shop/FreeShippingBar";
 
-export default function Cart({ notify }) {
+export default function Cart() {
+  useDocumentTitle("Shopping bag");
   const navigate = useNavigate();
-  const { state, dispatch } = useContext(Store);
-  const { cart } = state;
+  const shop = useShopConfig();
+  const { items, count, subtotal, setQty, remove, clear } = useCart();
+  const shipping = shippingFor(subtotal, shop);
 
-  const numOfItem = cart.reduce((a, b) => a + b.quantity, 0);
-  const [newnumofitems, setnewnum] = useState(0);
-  const [itemstoast, setitemtoast] = useState({});
-  // const curritemqnt = cart.find(x=> x._id === itemstoast._id)
-  const current_cart_lenght = newnumofitems;
-
-  console.log(itemstoast.item);
-  useEffect(() => {
-    if (itemstoast.value && numOfItem > current_cart_lenght) {
-      notify.success(
-        `${itemstoast.value - itemstoast.item.quantity} more ${
-          itemstoast.item.name
-        } added to cart`
-      );
-    }
-    if (numOfItem < current_cart_lenght) {
-      notify.success(
-        `${current_cart_lenght - numOfItem} items has been removed to cart`
-      );
-    }
-    setnewnum(numOfItem);
-  }, [numOfItem]);
+  if (items.length === 0) return <EmptyState icon={LuShoppingBag} title="Your bag is empty" text="Pieces you add will appear here, ready for checkout." cta="Explore the collection" />;
 
   return (
-    <div className="flex justify-center items-center h-screen bg-neutral-200 font-sans text-sm  w-full">
-      <Nav />
-      <div className="flex justify-center md:items-center ">
-        <div
-          style={{ width: "min(900px, 100vw)" }}
-          className="mt-16 flex flex-wrap md:overflow-hidden  border-white bg-white md:rounded-lg md:shadow-lg"
-        >
-          {/* Cart Items Section */}
-          <div className="w-full md:w-2/3 p-5">
-            <div className="mb-5">
-              <div className="flex justify-between items-center">
-                <h4 className="text-xl font-bold">Shopping Cart</h4>
-                <div className="text-gray-500">{cart.length} items</div>
-              </div>
-            </div>
-            {cart.length === 0 ? (
-              <div className="flex flex-col items-center text-gray-600">
-                <p className="text-2xl font-semibold">Your cart is empty</p>
-                <button
-                  className="mt-5 px-6 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-500"
-                  onClick={() => navigate("/")}
-                >
-                  Go Shopping
-                </button>
-              </div>
-            ) : (
-              <div className="overflow-y-auto max-h-72 max-md:pb-10 hidescroll">
-                {" "}
-                {/* Makes it scrollable */}
-                {cart.map((item) => (
-                  <div
-                    key={item.slug}
-                    className="flex items-center justify-between border-b py-4"
-                  >
-                    <div className="w-16">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-16 object-cover rounded-lg"
-                      />
+    <div className="container-x py-12 md:py-16">
+      <div className="flex items-end justify-between border-b border-sand pb-6">
+        <h1 className="font-display text-5xl md:text-6xl">Shopping bag</h1>
+        <p className="text-sm text-ink-muted">{count} {count === 1 ? "item" : "items"}</p>
+      </div>
+
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_400px]">
+        <div>
+          <FreeShippingBar subtotal={subtotal} className="mb-6 border border-sand bg-bone/50 p-5" />
+          <ul className="divide-y divide-sand">
+            <AnimatePresence initial={false}>
+              {items.map((item) => (
+                <m.li key={item._id} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="flex gap-5 overflow-hidden py-7 sm:gap-8">
+                  <Link to={`/product/${item._id}`} className="card-surface h-36 w-28 shrink-0 sm:h-44 sm:w-36"><SmartImage src={productThumb(item)} alt={item.name} blend className="h-full w-full object-contain p-3" /></Link>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="text-[10.5px] uppercase tracking-wide2 text-ink-muted">{item.brand}</p>
+                        <Link to={`/product/${item._id}`} className="block font-display text-2xl leading-tight hover:text-gold-dark">{item.name}</Link>
+                        <p className="mt-1 text-sm text-ink-muted">{money(item.price)} each</p>
+                      </div>
+                      <p className="font-display text-2xl">{money(item.price * item.quantity)}</p>
                     </div>
-                    <div className="flex-1 px-4">
-                      <p className="text-gray-500">{item.name}</p>
-                      <p className="text-lg font-semibold">
-                        Price: ${item.price}
-                      </p>
-                    </div>
-                    <div className="flex items-center">
-                      <select
-                        value={item.quantity}
-                        onChange={(e) => {
-                          const value = Number(e.target.value);
-                          dispatch({
-                            type: "ADD_ITEM",
-                            payload: { ...item, quantity: value },
-                          });
-                          setitemtoast({ value, item });
-                        }}
-                        className="border border-gray-300 rounded-md py-1 px-2"
-                      >
-                        {[...Array(item.countInStock).keys()].map((x) => (
-                          <option key={x} value={x + 1}>
-                            {x + 1}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        className="ml-4 text-gray-500 hover:text-red-700"
-                        onClick={() =>
-                          dispatch({ type: "DELETE_ITEMS", payload: item })
-                        }
-                      >
-                        <BiTrash size={24} />
-                      </button>
+                    <div className="mt-auto flex items-center justify-between pt-4">
+                      <QuantityStepper size="sm" value={item.quantity} max={item.countInStock} onChange={(q) => setQty(item._id, q)} />
+                      <button onClick={() => remove(item)} className="inline-flex items-center gap-2 text-xs uppercase tracking-wide2 text-ink-muted transition hover:text-wine"><LuTrash2 size={15} /> Remove</button>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
-            <div className="mt-10">
-              <button className="text-gray-500" onClick={() => navigate("/")}>
-                &larr; Back to shop
-              </button>
-            </div>
-          </div>
-          {/* Summary Section */}
-          <div className="w-full md:w-1/3 bg-stone-800 text-white text-opacity-40 p-5">
-            <h5 className="text-lg font-bold">Summary</h5>
-            <hr className="my-4" />
-            <div className="flex justify-between">
-              <div>ITEMS {cart.length}</div>
-              <div>
-                $
-                {cart.reduce(
-                  (total, item) => total + item.quantity * item.price,
-                  0
-                )}
-              </div>
-            </div>
-            <form className="my-4">
-              <label className="block mb-2">SHIPPING</label>
-              <select className="w-full border p-2 bg-transparent">
-                <option>Standard-Delivery- $5.00</option>
-              </select>
-            </form>
-            <div className="flex justify-between border-t py-4">
-              <div>TOTAL PRICE</div>
-              <div>
-                $
-                {cart.reduce(
-                  (total, item) => total + item.quantity * item.price,
-                  5
-                )}
-              </div>
-            </div>
-            <button
-              className="w-full bg-black text-white py-2"
-              onClick={() => navigate("/shipping")}
-            >
-              CHECKOUT
-            </button>
-            <button
-              className="w-full mt-4 px-6 py-2 bg-red-500 text-white rounded-lg shadow hover:bg-red-400"
-              onClick={() => dispatch({ type: "RESET_CART" })}
-            >
-              Clear Cart
-            </button>
+                </m.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+          <div className="mt-6 flex items-center justify-between">
+            <Link to="/shop" className="link-underline inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-wide2"><LuArrowLeft size={15} /> Continue shopping</Link>
+            <button onClick={clear} className="text-xs uppercase tracking-wide2 text-ink-muted transition hover:text-wine">Clear bag</button>
           </div>
         </div>
+
+        <aside className="h-fit bg-bone p-7 lg:sticky lg:top-28">
+          <h2 className="font-display text-3xl">Order summary</h2>
+          <dl className="mt-6 space-y-3 text-sm">
+            <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd>{money(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-muted">Shipping</dt><dd>{shipping ? money(shipping) : "Complimentary"}</dd></div>
+            <div className="flex items-baseline justify-between border-t border-sand pt-4"><dt className="text-[11px] uppercase tracking-wide2">Total</dt><dd className="font-display text-3xl">{money(subtotal + shipping)}</dd></div>
+          </dl>
+          <button onClick={() => navigate("/shipping")} className="btn btn-primary mt-7 w-full"><LuLock size={15} /> Secure checkout</button>
+          <p className="mt-4 text-center text-xs text-ink-muted">Taxes and final totals are confirmed at payment.</p>
+        </aside>
       </div>
     </div>
   );

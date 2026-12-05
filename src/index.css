@@ -1,89 +1,199 @@
-@import url("https://fonts.googleapis.com/css?family=Montserrat:400,800");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: poppins, sans-serif;
-  font-weight: 400;
-  scroll-behavior: smooth;
-}
-
-.icon-grid {
-  width: min(500px, 100%);
-  display: flex;
-  justify-content: space-around;
-}
-
-.navcont {
-  width: min(1800px, 100%);
-}
-.hidescroll::-webkit-scrollbar {
-  display: none;
-}
-/* Fade-in animation for the whole page */
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeIn 1s ease-out forwards;
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-medium tracking-tight;
+  }
+  ::selection {
+    background: rgba(176, 141, 87, 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 3px;
+  }
+  img {
+    @apply select-none;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
   }
 }
 
-/* Bounce animation for the checkmark */
-.bounce {
-  animation: bounce 1.5s infinite;
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-luxe text-gold-dark;
+  }
+  .section-title {
+    @apply font-display text-4xl leading-[1.05] sm:text-5xl;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap px-8 text-[11.5px] font-medium uppercase tracking-wide2 transition-all duration-300 disabled:pointer-events-none disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply bg-ink text-ivory hover:bg-gold-dark;
+  }
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-gold-light;
+  }
+  .btn-outline {
+    @apply border border-ink text-ink hover:bg-ink hover:text-ivory;
+  }
+  .btn-outline-light {
+    @apply border border-ivory/50 text-ivory hover:bg-ivory hover:text-ink;
+  }
+  .btn-sm {
+    @apply h-10 px-5 text-[11px];
+  }
+
+  /* ---------- links ---------- */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500;
+  }
+  .link-underline:hover::after,
+  .link-underline[aria-current="page"]::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* ---------- form fields ---------- */
+  .field {
+    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink;
+  }
+  .field-error {
+    @apply border-wine focus:border-wine;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-medium uppercase tracking-wide2 text-ink-muted;
+  }
+  /* boxed variant used in the admin console */
+  .input {
+    @apply w-full border border-sand bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink;
+  }
+
+  .card-surface {
+    @apply bg-bone;
+  }
+  .hairline {
+    @apply border-sand;
+  }
 }
 
-@keyframes bounce {
-  0%,
-  20%,
-  50%,
-  80%,
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* product cut-outs have white backgrounds: multiply lets the warm card colour show through */
+  .img-blend {
+    mix-blend-mode: multiply;
+  }
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- skeleton shimmer ---------- */
+@keyframes shimmer {
   100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-10px);
-  }
-  60% {
-    transform: translateY(-5px);
+    transform: translateX(100%);
   }
 }
-.shake {
-  animation: shake 0.5s ease-in-out infinite;
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #ebe5d9;
 }
-
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-  75% {
-    transform: translateX(-5px);
-  }
-}
-.custom-toast {
-  box-shadow: 0 0 10px 0.1px rgba(40, 40, 40, 0.466) !important;
-  z-index: 40;
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.6s infinite;
 }
 
-/* Button hover effect is handled inline */
+/* ---------- toast (react-toastify) ---------- */
+.Toastify__toast.nm-toast {
+  border-radius: 0;
+  background: #111113;
+  color: #faf8f4;
+  font-family: Jost, system-ui, sans-serif;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+  min-height: 52px;
+}
+.Toastify__toast.nm-toast .Toastify__toast-icon svg {
+  fill: #d4b886;
+}
+
+/* ---------- range slider ---------- */
+input[type="range"].nm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1px;
+  background: #111113;
+  outline: none;
+}
+input[type="range"].nm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #b08d57;
+  border: 3px solid #faf8f4;
+  box-shadow: 0 0 0 1px #111113;
+  cursor: pointer;
+}
+input[type="range"].nm-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #b08d57;
+  border: 3px solid #faf8f4;
+  box-shadow: 0 0 0 1px #111113;
+  cursor: pointer;
+}
+
+/* Honour users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
