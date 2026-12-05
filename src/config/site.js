@@ -2,8 +2,8 @@
 // IMPORTANT: make sure the policy statements below match what the business really offers.
 export const site = {
   name: "Nuelmart",
-  tagline: "Curated luxury, delivered.",
-  supportEmail: "concierge@nuelmart.com",
+  tagline: "Better life, smarter choice.",
+  supportEmail: "support@nuelmart.com",
   returnDays: 30,
   // Countries offered at checkout. Add or remove to match where you actually ship.
   shippingCountries: ["United States", "Canada", "United Kingdom", "Nigeria"],

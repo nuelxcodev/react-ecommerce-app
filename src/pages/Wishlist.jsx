@@ -23,7 +23,7 @@ export default function Wishlist() {
       <div className="mt-12">
         {isloading && !data.products.length ? <ProductGridSkeleton count={4} />
           : items.length === 0 ? <EmptyState icon={LuHeart} title="Nothing saved yet" text="Tap the heart on any piece to keep it here." cta="Discover pieces" />
-          : <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">{items.map((p) => <ProductCard key={p._id} product={p} />)}</div>}
+          : <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{items.map((p) => <ProductCard key={p._id} product={p} />)}</div>}
       </div>
     </div>
   );

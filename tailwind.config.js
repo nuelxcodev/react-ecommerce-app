@@ -4,21 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: "#111113", soft: "#1d1d21", muted: "#625d54" },
-        ivory: "#faf8f4",
-        bone: { DEFAULT: "#f2ede4", deep: "#e9e2d5" },
-        sand: "#ddd4c3",
-        gold: { DEFAULT: "#b08d57", light: "#d4b886", dark: "#8a6a3a" },
-        wine: "#7a2e3a",
+        // Palette re-skinned to the "Nexora" look: deep navy + vivid orange on warm cream.
+        // Token names are unchanged so every page picks up the new theme automatically.
+        ink: { DEFAULT: "#101d38", soft: "#1a2b4f", muted: "#5d6678" },
+        ivory: "#fffaf5",
+        bone: { DEFAULT: "#f8f0e9", deep: "#f1e4d8" },
+        sand: "#eadfd4",
+        gold: { DEFAULT: "#ff6b1a", light: "#ff9b5c", dark: "#e0550a" },
+        wine: "#d9480f",
+        navy: { DEFAULT: "#101d38", light: "#1d3a6e" },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ["Jost", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ['"DM Sans"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
-      letterSpacing: { luxe: "0.28em", wide2: "0.16em" },
+      letterSpacing: { luxe: "0.14em", wide2: "0.04em" },
       boxShadow: {
-        lift: "0 24px 60px -24px rgba(17,17,19,0.28)",
-        soft: "0 8px 30px -12px rgba(17,17,19,0.18)",
+        lift: "0 24px 60px -24px rgba(16,29,56,0.30)",
+        soft: "0 8px 30px -12px rgba(16,29,56,0.16)",
+        card: "0 1px 2px rgba(16,29,56,0.04), 0 10px 30px -14px rgba(16,29,56,0.14)",
       },
       keyframes: {
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },

@@ -4,7 +4,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { LuSearch, LuSlidersHorizontal, LuX } from "react-icons/lu";
 import { useCatalog } from "../context/Data";
 import { useDebounce, useDocumentTitle, useKey, useLockBody } from "../hooks";
-import { createdAt } from "../lib/format";
+import { createdAt, discountPercent } from "../lib/format";
 import { sameCategory, searchProducts } from "../lib/search";
 import FilterPanel from "../components/shop/FilterPanel";
 import ProductCard from "../components/shop/ProductCard";
@@ -13,7 +13,7 @@ import { ProductGridSkeleton } from "../components/ui/Skeleton";
 
 const PAGE = 12;
 const SORTS = [
-  ["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"], ["name", "Name A–Z"],
+  ["featured", "Featured"], ["newest", "Newest"], ["price-asc", "Price: low to high"], ["price-desc", "Price: high to low"], ["discount", "Biggest discount"], ["name", "Name A–Z"],
 ];
 
 /** Legacy route: /products?category=… */
@@ -65,6 +65,7 @@ export default function Shop() {
     if (sort === "newest") sorted.sort((a, b) => createdAt(b) - createdAt(a));
     else if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
     else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
+    else if (sort === "discount") sorted.sort((a, b) => (discountPercent(b) || 0) - (discountPercent(a) || 0));
     else if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
     else if (!q) sorted.sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || (a.countInStock < 1) - (b.countInStock < 1));
     return sorted;
@@ -102,12 +103,12 @@ export default function Shop() {
           <div className="flex flex-wrap items-center gap-3 border-b border-sand pb-5">
             <button className="btn btn-outline btn-sm lg:hidden" onClick={() => setDrawer(true)}><LuSlidersHorizontal size={15} /> Filters{chips.length ? ` (${chips.length})` : ""}</button>
             <div className="relative min-w-[180px] flex-1">
-              <LuSearch size={17} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-ink-muted" />
-              <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search this collection" aria-label="Search products" className="field !py-2.5 pl-7" />
+              <LuSearch size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" />
+              <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search this collection" aria-label="Search products" className="field !rounded-full !py-2.5 !pl-10" />
             </div>
-            <label className="flex items-center gap-2 text-[11px] uppercase tracking-wide2 text-ink-muted">
+            <label className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
               Sort
-              <select value={sort} onChange={(e) => update({ sort: e.target.value === "featured" ? "" : e.target.value })} className="border-b border-ink/25 bg-transparent py-2 text-sm normal-case tracking-normal text-ink outline-none focus:border-ink">
+              <select value={sort} onChange={(e) => update({ sort: e.target.value === "featured" ? "" : e.target.value })} className="rounded-full border border-sand bg-white px-4 py-2.5 text-sm font-medium text-ink outline-none focus:border-gold">
                 {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
             </label>
@@ -116,14 +117,14 @@ export default function Shop() {
           {chips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 py-4">
               {chips.map(([label, remove]) => (
-                <button key={label} onClick={remove} className="inline-flex items-center gap-2 bg-bone px-3 py-1.5 text-xs transition hover:bg-bone-deep">{label}<LuX size={13} /></button>
+                <button key={label} onClick={remove} className="inline-flex items-center gap-2 rounded-full bg-bone px-3.5 py-1.5 text-xs font-medium transition hover:bg-bone-deep">{label}<LuX size={13} /></button>
               ))}
               <button onClick={() => { setText(""); setSp({}, { replace: true }); }} className="link-underline ml-2 text-xs uppercase tracking-wide2">Clear all</button>
             </div>
           )}
 
           <div className="mt-8">
-            {loading ? <ProductGridSkeleton count={9} className="grid grid-cols-2 gap-x-4 gap-y-10 xl:grid-cols-3" /> : error && !data.products.length ? (
+            {loading ? <ProductGridSkeleton count={9} className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3" /> : error && !data.products.length ? (
               <EmptyState icon={LuX} title="We couldn't load the collection" text="Please check your connection and try again." />
             ) : filtered.length === 0 ? (
               <div>
@@ -132,7 +133,7 @@ export default function Shop() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-10 xl:grid-cols-3 md:gap-x-6">
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                   {shown.map((p, i) => (
                     <m.div key={p._id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: Math.min(i % PAGE, 8) * 0.04 }}>
                       <ProductCard product={p} />

@@ -5,7 +5,7 @@ const ABSOLUTE = /^(https?:)?\/\/|^data:|^blob:/i;
 export const PLACEHOLDER =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f2ede4"/><text x="200" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="#d4b886">N</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f8f0e9"/><text x="200" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="64" fill="#ff9b5c">N</text></svg>'
   );
 
 const safeEncode = (p) => {

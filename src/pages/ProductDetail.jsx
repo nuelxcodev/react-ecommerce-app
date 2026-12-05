@@ -195,7 +195,7 @@ export default function ProductDetail() {
       {related.length > 0 && (
         <section className="container-x mt-12">
           <Reveal><p className="eyebrow">You may also love</p><h2 className="section-title mt-3">Complete the look</h2></Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">{related.map((p) => <ProductCard key={p._id} product={p} />)}</div>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{related.map((p) => <ProductCard key={p._id} product={p} />)}</div>
         </section>
       )}
       <RecentlyViewed exclude={product._id} />

@@ -123,7 +123,7 @@ export default function ProductForm({ product }) {
             <div><L htmlFor="price">Price (USD)</L><input id="price" type="number" step="0.01" min="0" inputMode="decimal" className="input" {...register("price", { required: "Price is required", min: { value: 0, message: "Must be 0 or more" } })} /><Err e={errors.price} /></div>
             <div><L htmlFor="compareAtPrice">Compare-at price (optional)</L><input id="compareAtPrice" type="number" step="0.01" min="0" inputMode="decimal" className="input" {...register("compareAtPrice", { validate: (v) => !v || Number(v) > price || "Must be higher than the price" })} /><p className="mt-1 text-xs text-ink-muted">Shows a strike-through price and discount badge.</p><Err e={errors.compareAtPrice} /></div>
             <div><L htmlFor="countInStock">Units in stock</L><input id="countInStock" type="number" step="1" min="0" inputMode="numeric" className="input" {...register("countInStock", { required: "Stock is required", min: { value: 0, message: "Must be 0 or more" }, validate: (v) => Number.isInteger(Number(v)) || "Whole numbers only" })} /><Err e={errors.countInStock} /></div>
-            <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#b08d57]" {...register("featured")} /> Feature on the homepage</label>
+            <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-[#ff6b1a]" {...register("featured")} /> Feature on the homepage</label>
           </div>
         </Section>
 

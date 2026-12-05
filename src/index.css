@@ -14,13 +14,13 @@
     overflow-x: hidden;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-medium tracking-tight;
+    @apply font-display font-bold tracking-tight;
   }
   ::selection {
-    background: rgba(176, 141, 87, 0.3);
+    background: rgba(255, 107, 26, 0.25);
   }
   :focus-visible {
-    outline: 2px solid #b08d57;
+    outline: 2px solid #ff6b1a;
     outline-offset: 3px;
   }
   img {
@@ -44,30 +44,34 @@
     @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
   }
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-luxe text-gold-dark;
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-luxe text-gold-dark;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-5 rounded-full bg-current;
   }
   .section-title {
-    @apply font-display text-4xl leading-[1.05] sm:text-5xl;
+    @apply font-display text-3xl font-extrabold leading-[1.1] sm:text-4xl;
   }
 
   /* ---------- buttons ---------- */
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap px-8 text-[11.5px] font-medium uppercase tracking-wide2 transition-all duration-300 disabled:pointer-events-none disabled:opacity-45;
+    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-sm font-semibold transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
   }
   .btn-primary {
-    @apply bg-ink text-ivory hover:bg-gold-dark;
+    @apply bg-gold text-white shadow-[0_10px_24px_-10px_rgba(255,107,26,0.7)] hover:bg-gold-dark;
   }
   .btn-gold {
-    @apply bg-gold text-ink hover:bg-gold-light;
+    @apply bg-gold text-white hover:bg-gold-dark;
   }
   .btn-outline {
-    @apply border border-ink text-ink hover:bg-ink hover:text-ivory;
+    @apply border-2 border-ink/90 text-ink hover:bg-ink hover:text-white;
   }
   .btn-outline-light {
-    @apply border border-ivory/50 text-ivory hover:bg-ivory hover:text-ink;
+    @apply border-2 border-white/60 text-white hover:bg-white hover:text-ink;
   }
   .btn-sm {
-    @apply h-10 px-5 text-[11px];
+    @apply h-10 px-5 text-[13px];
   }
 
   /* ---------- links ---------- */
@@ -85,21 +89,21 @@
 
   /* ---------- form fields ---------- */
   .field {
-    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink;
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold focus:ring-2 focus:ring-gold/20;
   }
   .field-error {
     @apply border-wine focus:border-wine;
   }
   .label {
-    @apply mb-1 block text-[11px] font-medium uppercase tracking-wide2 text-ink-muted;
+    @apply mb-1.5 block text-xs font-semibold text-ink-muted;
   }
   /* boxed variant used in the admin console */
   .input {
-    @apply w-full border border-sand bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink;
+    @apply w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold focus:ring-2 focus:ring-gold/20;
   }
 
   .card-surface {
-    @apply bg-bone;
+    @apply rounded-2xl bg-bone;
   }
   .hairline {
     @apply border-sand;
@@ -134,7 +138,7 @@
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: #ebe5d9;
+  background: #f1e4d8;
 }
 .skeleton::after {
   content: "";
@@ -147,25 +151,26 @@
 
 /* ---------- toast (react-toastify) ---------- */
 .Toastify__toast.nm-toast {
-  border-radius: 0;
-  background: #111113;
-  color: #faf8f4;
-  font-family: Jost, system-ui, sans-serif;
+  border-radius: 14px;
+  background: #101d38;
+  color: #fffaf5;
+  font-family: "DM Sans", system-ui, sans-serif;
   font-size: 13.5px;
   letter-spacing: 0.01em;
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
   min-height: 52px;
 }
 .Toastify__toast.nm-toast .Toastify__toast-icon svg {
-  fill: #d4b886;
+  fill: #ff9b5c;
 }
 
 /* ---------- range slider ---------- */
 input[type="range"].nm-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 1px;
-  background: #111113;
+  height: 4px;
+  background: #eadfd4;
+  border-radius: 9999px;
   outline: none;
 }
 input[type="range"].nm-range::-webkit-slider-thumb {
@@ -173,18 +178,18 @@ input[type="range"].nm-range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #b08d57;
-  border: 3px solid #faf8f4;
-  box-shadow: 0 0 0 1px #111113;
+  background: #ff6b1a;
+  border: 3px solid #fffaf5;
+  box-shadow: 0 0 0 1px #ff6b1a;
   cursor: pointer;
 }
 input[type="range"].nm-range::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
-  background: #b08d57;
-  border: 3px solid #faf8f4;
-  box-shadow: 0 0 0 1px #111113;
+  background: #ff6b1a;
+  border: 3px solid #fffaf5;
+  box-shadow: 0 0 0 1px #ff6b1a;
   cursor: pointer;
 }
 

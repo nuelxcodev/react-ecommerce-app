@@ -16,7 +16,7 @@ export default function RecentlyViewed({ exclude, limit = 4 }) {
   return (
     <section className="container-x mt-24">
       <Reveal><p className="eyebrow">Pick up where you left off</p><h2 className="section-title mt-3">Recently viewed</h2></Reveal>
-      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {items.map((p) => <ProductCard key={p._id} product={p} />)}
       </div>
     </section>

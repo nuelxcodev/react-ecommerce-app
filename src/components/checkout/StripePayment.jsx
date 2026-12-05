@@ -14,8 +14,8 @@ const stripePromise = loadStripe(
 
 const appearance = {
   theme: "flat",
-  variables: { colorPrimary: "#111113", colorText: "#111113", colorBackground: "#ffffff", fontFamily: "Jost, system-ui, sans-serif", borderRadius: "0px", spacingUnit: "4px" },
-  rules: { ".Input": { border: "1px solid #ddd4c3", boxShadow: "none" }, ".Input:focus": { border: "1px solid #111113", boxShadow: "none" } },
+  variables: { colorPrimary: "#101d38", colorText: "#101d38", colorBackground: "#ffffff", fontFamily: "DM Sans, system-ui, sans-serif", borderRadius: "12px", spacingUnit: "4px" },
+  rules: { ".Input": { border: "1px solid #eadfd4", boxShadow: "none" }, ".Input:focus": { border: "1px solid #101d38", boxShadow: "none" } },
 };
 
 function Form({ total, onSuccess, onError }) {

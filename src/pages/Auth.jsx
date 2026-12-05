@@ -114,14 +114,14 @@ export default function Auth() {
   return (
     <div className="grid min-h-[calc(100vh-110px)] lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <div className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, #d4b886 0, transparent 40%), radial-gradient(circle at 80% 80%, #b08d57 0, transparent 45%)" }} />
+        <div className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, #ff9b5c 0, transparent 40%), radial-gradient(circle at 80% 80%, #ff6b1a 0, transparent 45%)" }} />
         <div className="relative flex h-full flex-col justify-between p-14 text-ivory">
-          <span className="font-display text-2xl uppercase tracking-[0.3em]">Nuelmart</span>
+          <span className="font-display text-2xl font-extrabold tracking-tight">Nuelmart<span className="text-gold">.</span></span>
           <div>
-            <p className="font-display text-6xl leading-[1.02]">Pieces worth<br /><em className="text-gold-light">keeping.</em></p>
+            <p className="font-display text-6xl font-extrabold leading-[1.05]">Shop smart.<br /><span className="text-gold-light">Live better.</span></p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/60">Sign in to track orders, save favourites and enjoy a faster checkout.</p>
           </div>
-          <p className="text-xs uppercase tracking-wide2 text-ivory/40">Authentic · Insured · Secure</p>
+          <p className="text-xs uppercase tracking-wide2 text-ivory/40">Authentic · Fast delivery · Secure</p>
         </div>
       </div>
 
@@ -129,10 +129,10 @@ export default function Auth() {
         <div className="w-full max-w-sm">
           <AnimatePresence mode="wait">
             <m.div key={mode} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>
-              <h1 className="font-display text-5xl">{title}</h1>
+              <h1 className="font-display text-4xl font-extrabold">{title}</h1>
               <p className="mt-2 text-sm text-ink-muted">{subtitle}</p>
-              {info && <p role="status" className="mt-5 border border-gold/40 bg-gold/10 p-3.5 text-sm">{info}</p>}
-              {error && <p role="alert" className="mt-5 border border-wine/30 bg-wine/5 p-3.5 text-sm text-wine">{error}</p>}
+              {info && <p role="status" className="mt-5 rounded-xl border border-gold/40 bg-gold/10 p-3.5 text-sm">{info}</p>}
+              {error && <p role="alert" className="mt-5 rounded-xl border border-wine/30 bg-wine/5 p-3.5 text-sm text-wine">{error}</p>}
 
               {mode === "otp" ? (
                 <form onSubmit={verify} className="mt-8 space-y-6">
